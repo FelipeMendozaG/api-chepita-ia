@@ -1,0 +1,35 @@
+service: api-chepita-beth-ia
+runtime: custom
+env: flex
+
+resources:
+  cpu: 2
+  memory_gb: 4
+  disk_size_gb: 10
+
+automatic_scaling:
+  min_num_instances: 1
+  max_num_instances: 3
+  cpu_utilization:
+    target_utilization: 0.7
+
+liveness_check:
+  path: "/health"
+  check_interval_sec: 30
+  timeout_sec: 10
+  failure_threshold: 4
+  success_threshold: 2
+  initial_delay_sec: 120
+
+readiness_check:
+  path: "/health"
+  check_interval_sec: 15
+  timeout_sec: 10
+  failure_threshold: 4
+  success_threshold: 2
+  app_start_timeout_sec: 300
+
+env_variables:
+  MONGODB_URI: "mongodb+srv://userchepita:chepita@cluster0.gn7befk.mongodb.net/chepita_beth?retryWrites=true&w=majority&appName=ChepitaBeth"
+  MONGODB_DB_NAME: "chepita_beth"
+  TF_CPP_MIN_LOG_LEVEL: "2"

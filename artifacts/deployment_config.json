@@ -1,0 +1,29 @@
+{
+  "img_size": 128,
+  "optimal_threshold": 0.46,
+  "best_loss": "bce_dice",
+  "best_single_fold_model": "./artifacts/unet_sem7_bce_dice_fold3.keras",
+  "ensemble_models": [
+    "./artifacts/unet_sem7_bce_dice_fold1.keras",
+    "./artifacts/unet_sem7_bce_dice_fold2.keras",
+    "./artifacts/unet_sem7_bce_dice_fold3.keras"
+  ],
+  "metrics_base_valid": {
+    "Accuracy": 0.8788869222005119,
+    "Precision": 0.8145103129957332,
+    "Recall": 0.4389355571224487,
+    "F1_Dice": 0.5704554884098287,
+    "IoU": 0.39904702776640066,
+    "Threshold": 0.5,
+    "Inference_ms": 46.78383131666711
+  },
+  "metrics_sem7_ensemble_valid": {
+    "Accuracy": 0.8968414306640534,
+    "Precision": 0.7098683789491269,
+    "Recall": 0.7390138413106916,
+    "F1_Dice": 0.7241479676079243,
+    "IoU": 0.5675798989403421,
+    "Threshold": 0.46,
+    "Inference_ms": 223.9787114833348
+  }
+}
